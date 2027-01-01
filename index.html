@@ -16,8 +16,8 @@ input,select{border-color:#7a8b84}
 @media(max-width:1020px){.search{grid-template-columns:1fr 1fr}.search button{grid-column:1/-1}.card{grid-template-columns:66px minmax(0,1fr)}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:16px}.heroPhoto{display:none}.card{grid-template-columns:82px minmax(0,1fr)}.filters label:first-child{min-width:100%}header{gap:8px}nav{gap:12px}nav button{padding:10px}.filters{gap:8px}.filters label{min-width:130px}}
 @media(max-width:520px){.hero{position:relative}.hero h1{font-size:clamp(32px,8.5vw,44px);width:70%}.heroPhoto{display:block;position:absolute;right:0;top:24px;width:27%}.search{grid-template-columns:1fr}.card{grid-template-columns:65px minmax(0,1fr);gap:8px 12px}.card .thumb{grid-row:1/3}.card>*:not(.thumb):not(h3):not(.tag){grid-column:1/-1}.card h3{font-size:18px}.hero p{font-size:16px}.filters label:last-of-type{min-width:175px}.hero #searchhelp{font-size:13px}}
-/* v0.9: square hero, accessibility and polish */
-.heroPhoto{aspect-ratio:1/1;background-position:center;background-size:cover;width:min(410px,100%);height:auto;justify-self:end;align-self:center;border-radius:18px;box-shadow:0 18px 45px rgba(19,46,40,.16)}
+/* v0.10: sharp-corner square hero; below-hero photos restored to v0.8 */
+.heroPhoto{aspect-ratio:1/1;background-position:center;background-size:cover;width:min(410px,100%);height:auto;justify-self:end;align-self:center;border-radius:0;box-shadow:0 18px 45px rgba(19,46,40,.16)}
 .skip{position:absolute;left:16px;top:-60px;z-index:10;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px}.skip:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 section[id],.panel[id]{scroll-margin-top:24px}
@@ -348,7 +348,7 @@ function card(a,day){
  const slots=(a.slots||[]).filter(s=>s[0]>=day)
  const clean=v=>String(v).replace(/\|/g,', ').replace(/_/g,' ').replace(/=true/g,'').replace(/=false/g,': no');const line=(k,v)=>v?'<p><b>'+k+'</b> '+esc(clean(v))+'</p>':''
  const place=[a.city,a.state,a.zip].filter(Boolean).join(' ')||'U.S.'
- const photo=a.image?'<img class="photo thumb" alt="" width="180" height="180" loading="lazy" decoding="async" src="data:image/webp;base64,'+esc(a.image)+'">':''
+ const photo=a.image?'<img class="photo thumb" alt="" loading="lazy" decoding="async" src="data:image/webp;base64,'+esc(a.image)+'">':''
  return '<article class="card'+(photo?'':' noPhoto')+'">'+photo+'<span class="tag">'+esc([a.cat,a.mode||'Format not specified',place].filter(Boolean).join(' / '))+'</span><h3>'+esc(a.name)+'</h3><strong>'+esc(a.org)+'</strong><p>'+esc(a.desc)+'</p><details><summary>'+esc(a.kind)+' details'+(slots.length?' and '+slots.length+' shift'+(slots.length>1?'s':''):'')+'</summary>'+line('Commitment',a.time)+line('Schedule',a.schedule)+line('Starts',a.start)+line('Ends',a.end)+line('Apply by',a.deadline)+line('Minimum age',a.age)+line('Requirements',a.requirements)+line('Fee',Number(a.fee)?'$'+a.fee:'')+(slots.length?'<p>Sample shifts in local time. Check availability with the host.</p><ul>'+slots.map(s=>'<li>'+esc(s.filter(Boolean).join(' '))+'</li>').join('')+'</ul>':'')+(a.extra||[]).map(x=>line('Related listing', [x.name,x.city,x.time].filter(Boolean).join(' / '))).join('')+(a.links||[]).slice(1).map(u=>link(u,'Additional source for '+a.org)).join('')+'</details>'+(a.links&&a.links[0]?link(a.links[0],'View listing at '+a.org):'')+'</article>'
 }
 function link(u,label){u=String(u).replace('?&print=1','').replace('&print=1','');return '<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(label)+'<span class="sr-only"> (opens in a new tab)</span></a>'}
