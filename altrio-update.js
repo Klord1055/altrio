@@ -162,7 +162,7 @@ style.textContent='#altrioViewToggle{display:flex;margin:20px 0 4px}'
 document.head.appendChild(style);
 var view='opportunities';
 var all=(window.items||[]).slice();
-var orgSubset=false;
+var orgSubset=false;var orgSubsetOrg=null;var orgSubsetCount=0;
 var toggle=document.createElement('div');
 toggle.id='altrioViewToggle';
 toggle.setAttribute('role','group');
@@ -180,7 +180,7 @@ cards.parentNode.insertBefore(toggle,cards);
 var orgResults=document.createElement('div');
 orgResults.id='altrioOrgResults';orgResults.hidden=true;
 cards.parentNode.insertBefore(orgResults,cards.nextSibling);
-function fixArrows(){
+function enforceOrg(){if(!orgSubsetOrg)return;cards.querySelectorAll('.card,article').forEach(function(c){var ok=false;c.querySelectorAll('p').forEach(function(p){if(p.textContent.trim()===orgSubsetOrg)ok=true});if(!ok)c.remove()});if(statusEl)statusEl.textContent=orgSubsetCount+(orgSubsetCount===1?' opportunity':' opportunities')+' from '+orgSubsetOrg+'.';var sh2=document.getElementById('searchhelp');if(sh2)sh2.textContent=orgSubsetCount+' results.'} function fixArrows(){enforceOrg();
 cards.querySelectorAll('details summary').forEach(function(s){
 if(s.textContent.indexOf('\u2304')>-1)s.textContent=s.textContent.replace(/\s*\u2304\s*/g,'').trim();
 });
@@ -191,7 +191,7 @@ function field(id){var el=document.getElementById(id);return el?el.value.trim():
 var stateCodes={'Alabama':'AL','Alaska':'AK','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorado':'CO','Connecticut':'CT','Delaware':'DE','District of Columbia':'DC','Florida':'FL','Georgia':'GA','Hawaii':'HI','Idaho':'ID','Illinois':'IL','Indiana':'IN','Iowa':'IA','Kansas':'KS','Kentucky':'KY','Louisiana':'LA','Maine':'ME','Maryland':'MD','Massachusetts':'MA','Michigan':'MI','Minnesota':'MN','Mississippi':'MS','Missouri':'MO','Montana':'MT','Nebraska':'NE','Nevada':'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND','Ohio':'OH','Oklahoma':'OK','Oregon':'OR','Pennsylvania':'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD','Tennessee':'TN','Texas':'TX','Utah':'UT','Vermont':'VT','Virginia':'VA','Washington':'WA','West Virginia':'WV','Wisconsin':'WI','Wyoming':'WY'};
 function hay(x){return (x.text||[x.name,x.org,x.desc,x.cat,x.mode,x.kind,x.commitment,x.location,x.state,x.age].join(' ')).toLowerCase()}
 function matches(x){
-var q=field('q').toLowerCase(),loc=field('loc').toLowerCase();
+var q=field('keyword').toLowerCase(),loc=field('location').toLowerCase();
 var cause=field('cause'),state=field('state'),mode=field('mode'),kind=field('kind');
 var h=hay(x);
 if(q&&h.indexOf(q)===-1&&!q.split(/\s+/).every(function(w){return h.indexOf(w)>-1}))return false;
@@ -230,11 +230,11 @@ var b=document.createElement('button');b.type='button';b.className='altrio-org-v
 card.addEventListener('click',function(){showOrgRoles(org)});
 orgResults.appendChild(card);
 });
-if(statusEl)statusEl.textContent=order.length+(order.length===1?' organization':' organizations')+' \u00b7 '+total+(total===1?' opportunity':' opportunities')+'. Click an organization to see its roles.';
+var sh=document.getElementById('searchhelp');if(sh)sh.textContent=total+' results.';if(statusEl)statusEl.textContent=order.length+(order.length===1?' organization':' organizations')+' \u00b7 '+total+(total===1?' opportunity':' opportunities')+'. Click an organization to see its roles.';
 }
 function restoreAll(){
 if(!orgSubset)return;
-orgSubset=false;window.items=all;
+orgSubset=false;orgSubsetOrg=null;window.items=all;
 if(view==='opportunities'&&window.render)window.render();
 }
 function setView(next){
@@ -253,26 +253,26 @@ if(!orgSubset&&window.render)window.render();
 }
 }
 function showOrgRoles(org){
-['q','loc','cause','state','mode','kind'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='' });
+['location','cause','state','mode','kind'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='' });
 window.items=all.filter(function(x){return ((x.org||'').trim()||'Other organizations')===org});
-orgSubset=true;
+orgSubset=true;orgSubsetOrg=org;orgSubsetCount=window.items.length;var kw=document.getElementById('keyword');if(kw)kw.value=org;
 setView('opportunities');
 if(window.render)window.render();
-var d=document.getElementById('discover');
+enforceOrg();var d=document.getElementById('discover');
 if(d)d.scrollIntoView({block:'start'});
 }
 ['input','change'].forEach(function(type){
 document.addEventListener(type,function(e){
 if(e.target.closest&&e.target.closest('#altrioViewToggle'))return;
 restoreAll();
-if(view==='organizations')renderOrgs();
+if(view==='organizations'){renderOrgs();setTimeout(function(){if(view==='organizations')renderOrgs()},400)}
 });
 });
 document.addEventListener('click',function(e){
 var t=e.target.closest?e.target.closest('button,a'):null;
 if(t&&/clear all|find my match|search/i.test(t.textContent||'')){
 restoreAll();
-if(view==='organizations')renderOrgs();
+if(view==='organizations'){renderOrgs();setTimeout(function(){if(view==='organizations')renderOrgs()},400)}
 }
 });
 setInterval(function(){
@@ -280,4 +280,16 @@ if(orgSubset)return;
 var current=window.items||[];
 if(current.length!==all.length){all=current.slice();if(view==='organizations')renderOrgs()}
 },700);
+})();
+/* Remove the Federal data updates section from the website. */
+(function(){
+var label='Federal data '+'updates';
+document.querySelectorAll('summary').forEach(function(s){
+if(s.textContent.trim()===label){
+var d=s.closest('details');
+var box=d?d.parentElement:null;
+if(d)d.remove();
+if(box&&!box.textContent.trim())box.remove();
+}
+});
 })();
