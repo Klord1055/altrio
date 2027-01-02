@@ -32,7 +32,8 @@
     if(typeof render==='function')render();
   }
 })();
-// Altrio: organizations toggle, clickable orgs, nearby.(function(){
+// Altrio: organizations toggle, clickable orgs, nearby.
+(function(){
 if(typeof items==='undefined'||!Array.isArray(items))return;
 var filters=document.querySelector('.filters'),grid=document.querySelector('.grid');
 if(!filters||!grid)return;
