@@ -4,9 +4,9 @@
 var $=function(s,r){return (r||document).querySelector(s)};
 var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';var steps=document.createElement('p');steps.className='plainSteps';steps.innerHTML='<b>Pick</b> a cause, city, or remote. &nbsp;<b>Tap</b> a role. &nbsp;<b>Apply</b> on the host site.';steps.style.cssText='font-size:1.15rem;line-height:1.5;margin:12px 0 18px;max-width:34rem';if(h1&&h1.parentNode)h1.parentNode.insertBefore(steps,h1.nextSibling);var hero=$('.heroPhoto');
 if(hero){var el=hero;for(var i=0;i<5&&el;i++){el.style.background='transparent';el.style.backgroundColor='transparent';el=el.parentElement}
-hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
+if(hero)hero.style.display='none';document.querySelectorAll('.hero img,.heroPhoto').forEach(function(i){i.style.display='none'});if(0)hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
 var st=document.createElement('style');
-st.textContent='.card img,.card .photo,.card .thumb{display:none!important}'
+st.textContent='.hero{text-align:center}.hero h1,h1{text-align:center}.hero img,.heroPhoto{display:none!important}.card img,.card .photo,.card .thumb{display:none!important}'
 +'.card details summary{display:inline-flex!important;align-items:center;gap:6px;list-style:none;cursor:pointer}'
 +'.card details summary::-webkit-details-marker{display:none}'
 +'.card details summary::after{content:"\203A";display:inline-block;align-self:center;line-height:1;font-size:1.15em;font-weight:700;transition:transform .15s}'
@@ -18,10 +18,10 @@ st.textContent='.card img,.card .photo,.card .thumb{display:none!important}'
 +'.orgCard b{display:block;margin-bottom:4px}.orgCard span{opacity:.75;font-size:.92em}'
 +'@media(max-width:640px){.orgGrid{grid-template-columns:1fr}.viewToggle{gap:6px}.viewToggle label{flex:1}.viewToggle select{width:100%}.card{padding:14px}}';
 document.head.appendChild(st);
-function grammar(){document.querySelectorAll('.card summary').forEach(function(s){if(s.textContent.indexOf('\u2304')>-1)s.innerHTML=s.innerHTML.replace(/\u2304/g,'')});document.querySelectorAll('#searchhelp,#status,.count').forEach(function(n){if(/\b1 results\b/.test(n.textContent))n.textContent=n.textContent.replace(/\b1 results\b/g,'1 result')})}
+function grammar(){var hh=document.querySelector('h1');if(hh&&hh.textContent.trim()!=='Find volunteering.')hh.textContent='Find volunteering.';document.querySelectorAll('button,a').forEach(function(b){if(/nearby/i.test(b.textContent))b.style.display='none'});document.querySelectorAll('p,span,small,div').forEach(function(e){if(e.children.length===0&&/^Updated\b/i.test(e.textContent.trim()))e.style.display='none'});document.querySelectorAll('.card summary').forEach(function(s){if(s.textContent.indexOf('\u2304')>-1)s.innerHTML=s.innerHTML.replace(/\u2304/g,'')});document.querySelectorAll('#searchhelp,#status,.count').forEach(function(n){if(/\b1 results\b/.test(n.textContent))n.textContent=n.textContent.replace(/\b1 results\b/g,'1 result')})}
 new MutationObserver(grammar).observe(document.body,{childList:true,subtree:true,characterData:true});grammar();
 var items=window.items||[];var render=window.render||function(){};
-var filters=$('.filters'),grid=$('#cards')||$('.grid');if(!filters||!grid)return;
+var filters=$('.filters')||($('#keyword')&&$('#keyword').closest('form,section,div')),grid=$('#cards')||$('.grid')||($('#results'))||(document.querySelector('.card')&&document.querySelector('.card').parentNode);if(!filters||!grid)return;
 var keyword=$('#keyword');
 var bar=document.createElement('div');bar.className='viewToggle';
 bar.innerHTML='<button type="button" id="viewListings" aria-pressed="true">Listings</button>'
@@ -114,7 +114,7 @@ function parse(txt){
  return out;
 }
 var today=new Date();today.setHours(0,0,0,0);
-Promise.all(['altrio-grok41.txt','altrio-perp34.txt','altrio-extra.txt','altrio-perp-extra.txt'].map(function(f){
+Promise.all(['altrio-grok41.txt','altrio-perp34.txt','altrio-extra.txt','altrio-perp-extra.txt','altrio-drive.txt','altrio-fresh.txt'].map(function(f){
  return fetch(f,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}))
 .then(function(texts){
  var seen={},urls={};
