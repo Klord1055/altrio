@@ -399,3 +399,25 @@ items[k]=function(){for(var i=0;i<arguments.length;i++)clean(arguments[i]);retur
 });
 if(typeof render==='function')render();
 })();
+
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+function clean2(a){
+if(!a||typeof a!=='object')return a;
+a.image='';a.photo='';
+if(a.cat==='Environment')a.cat='Environmental conservation';
+var d=String(a.desc||''),m=d.match(/listing ends ([A-Za-z]{3,9} \d{1,2}, \d{4})/i);
+if(m&&!a.ends)a.ends=m[1];
+d=d.replace(/\s*Verified open [^.]*\.\s*/gi,' ');
+d=d.replace(/\s*Ongoing volunteer shifts verified [^.]*\.\s*/gi,' ');
+d=d.replace(/\s*Apply through [^.]*\.\s*$/i,'');
+a.desc=d.replace(/\s+/g,' ').trim();
+return a;
+}
+items.forEach(clean2);
+['push','unshift'].forEach(function(k){
+var orig=items[k];
+items[k]=function(){for(var i=0;i<arguments.length;i++)clean2(arguments[i]);return orig.apply(items,arguments);};
+});
+if(typeof render==='function')render();
+})();
