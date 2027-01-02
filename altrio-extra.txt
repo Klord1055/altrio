@@ -1,0 +1,15 @@
+Citizen Archivist tagging and transcription | National Archives | Remote | Ongoing | Help tag and transcribe historical records online. | https://www.archives.gov/citizen-archivist
+By the People transcription | Library of Congress | Remote | Ongoing | Transcribe historical documents online. | https://crowd.loc.gov/
+USGS National Map Corps Map Editor | U.S. Geological Survey | Remote | Ongoing | Edit national map features online. | https://www.volunteer.gov/
+USDR civic tech volunteer | United States Digital Response | Remote | Ongoing | Use tech skills for public-interest projects. | https://www.usdigitalresponse.org/
+Code for America brigade volunteer | Code for America | Remote | Ongoing | Build civic tech with local brigades. | https://codeforamerica.org/
+Smithsonian Digital Volunteers | Smithsonian Institution | Remote | Ongoing | Transcribe Smithsonian collections online. | https://www.si.edu/volunteer/DigitalVolunteers
+Zooniverse citizen science | Zooniverse | Remote | Ongoing | Classify research data online. | https://www.zooniverse.org/
+iNaturalist identifier | iNaturalist | Remote | Ongoing | Identify nature observations online. | https://www.inaturalist.org/
+Globe at Night observer | Globe at Night | Remote | Ongoing | Report night-sky brightness from home. | https://globeatnight.org/
+SciStarter project volunteer | SciStarter | Remote | Ongoing | Join citizen-science projects online. | https://scistarter.org/
+Missing Maps mapper | Missing Maps | Remote | Ongoing | Map vulnerable places for humanitarian response. | https://www.missingmaps.org/
+Humanitarian OpenStreetMap mapper | Humanitarian OpenStreetMap Team | Remote | Ongoing | Map disaster-affected areas online. | https://www.hotosm.org/
+Bookshare volunteer | Bookshare | Remote | Ongoing | Proofread accessible books online. | https://www.bookshare.org/
+Learning Ally volunteer | Learning Ally | Remote | Ongoing | Support audiobooks for readers with learning differences. | https://learningally.org/
+Amnesty Decoders volunteer | Amnesty International | Remote | Ongoing | Analyze documents and images for human rights research. | https://decoders.amnesty.org/
