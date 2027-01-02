@@ -1,7 +1,7 @@
 // Altrio follow-up: txt loader + Organizations/Sort + chevron/grammar fixes.
 (function(){
  
-if(window.__altrioUpdate)return;window.__altrioUpdate=1;'use strict';
+if(window.__altrioUpdate)return;window.__altrioUpdate=1;var $=function(s,r){return (r||document).querySelector(s)};var items=window.items||[];var render=window.render||function(){};var original=items.slice();function grammar(){}function pseudo(org){return /state referral|directory|referral service/i.test(org||'')}function applySort(){render()}function setView(){render()}if(false){
 var $=function(s,r){return (r||document).querySelector(s)};
 var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';var steps=document.createElement('p');steps.className='plainSteps';steps.innerHTML='<b>Pick</b> a cause, city, or remote. &nbsp;<b>Tap</b> a role. &nbsp;<b>Apply</b> on the host site.';steps.style.cssText='font-size:1.15rem;line-height:1.5;margin:12px auto 18px;text-align:center;max-width:34rem';if(h1&&h1.parentNode)h1.parentNode.insertBefore(steps,h1.nextSibling);var hero=$('.heroPhoto');
 if(hero){var el=hero;for(var i=0;i<5&&el;i++){el.style.background='transparent';el.style.backgroundColor='transparent';el=el.parentElement}
@@ -73,7 +73,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 window.addEventListener('popstate',function(){var p=new URLSearchParams(location.search);
  var s=p.get('sort')||'recommended';if($('#sortSel').value!==s){$('#sortSel').value=s;applySort(s)}
  setView(p.get('view')==='orgs'?'orgs':'listings',false)});
-function clean(s){return String(s||'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'')
+}function clean(s){return String(s||'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'')
  .replace(/\bVerified (open|listing)[^.]*\./gi,'').replace(/\bListing ends[^.]*\./gi,'')
  .replace(/\bApply through[^.]*\./gi,'').replace(/\bSource:[^.]*\./gi,'')
  .replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim()}
