@@ -365,7 +365,7 @@ return txt(s);
 function clean(a){
 if(!a||typeof a!=='object')return a;
 a.photo='';
-if(cats[a.cat])a.cat=cats[a.cat];
+if(cats[a.cat])a.cat=cats[a.cat];if(!Array.isArray(a.extra))a.extra=[];if(!Array.isArray(a.links))a.links=a.url?[a.url]:[];if(!Array.isArray(a.slots))a.slots=[];
 if(/^in person$/i.test(a.mode||''))a.mode='In-person';
 if(/verified listing/i.test(a.org||'')){try{a.org=new URL(a.url).hostname.replace(/^www\./,'');}catch(e){a.org='';}}
 var desc=stripJunk(a.desc),timing='',loc='',m;
