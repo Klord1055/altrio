@@ -381,13 +381,13 @@ desc=txt(a.name)+(a.org?' with '+txt(a.org):'')+(place?' in '+place:'')+'.';
 a.desc=desc;
 if(timing){
 if(/^deadline\b/i.test(timing)){if(!a.deadline)a.deadline=timing.replace(/^deadline\s*/i,'');}
-else if(!a.sched)a.sched=timing;
+else if(!a.schedule)a.schedule=timing;
 }
 var has=!!(a.time||a.sched||a.starts||a.ends||a.deadline||a.age||a.req||a.fee||a.extra||(a.slots&&a.slots.length));
 if(!has){
 var where=loc||(a.city?[a.city,a.state].filter(Boolean).join(', '):'');
-a.extra=(where?'Location: '+where+'. ':'')+(/remote|hybrid|in-person/i.test(a.mode||'')?'Format: '+txt(a.mode)+'.':'');
-if(!a.extra)a.extra='See the listing link below for schedule and application details.';
+a.schedule=a.schedule||((where?'Location: '+where+'. ':'')+(/remote|hybrid|in-person/i.test(a.mode||'')?'Format: '+txt(a.mode)+'.':'');
+if(!a.schedule)a.schedule='See the listing link below for schedule and application details.';
 }
 ['time','sched','req'].forEach(function(k){if(a[k])a[k]=stripJunk(a[k]);});
 return a;
