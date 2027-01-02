@@ -458,3 +458,36 @@ items[k]=function(){var r=orig.apply(items,arguments);schedule();return r;};
 document.addEventListener('change',function(){schedule();});
 rank();
 })();
+
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+var today=new Date();today.setHours(0,0,0,0);
+function parseDate(v){
+if(!v)return null;
+var s=String(v),m=s.match(/\d{4}-\d{2}-\d{2}/)||s.match(/[A-Za-z]{3,9}\.? \d{1,2},? \d{4}/)||s.match(/\d{1,2}\/\d{1,2}\/\d{4}/);
+if(!m)return null;
+var d=new Date(m[0]);
+return isNaN(d)?null:d;
+}
+function expired(a){
+if(!a||typeof a!=='object')return false;
+var end=parseDate(a.ends);
+if(end)return end<today;
+if(a.slots&&a.slots.length){
+var dates=a.slots.map(function(x){return parseDate(typeof x==='string'?x:(x&&(x.date||x.start||x.label)));}).filter(Boolean);
+if(dates.length)return Math.max.apply(null,dates)<today;
+}
+var dl=parseDate(a.deadline);
+return !!(dl&&dl<today);
+}
+for(var i=items.length-1;i>=0;i--)if(expired(items[i]))items.splice(i,1);
+['push','unshift'].forEach(function(k){
+var orig=items[k];
+items[k]=function(){
+var keep=[];
+for(var j=0;j<arguments.length;j++)if(!expired(arguments[j]))keep.push(arguments[j]);
+return orig.apply(items,keep);
+};
+});
+if(typeof render==='function')render();
+})();
