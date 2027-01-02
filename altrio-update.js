@@ -346,3 +346,5 @@ fetch('altrio-grok41.txt').then(function(r){return r.ok?r.text():'';}).catch(fun
 fetch('altrio-perp34.txt').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';})
 ]).then(function(texts){addAll(parsePerp(texts[1]).concat(parseGrok(texts[0])));});
 })();
+// Fix: 'Any format' must not filter out organizations; suggestion button text visible.
+(function(){var s=document.querySelectorAll('.filters select')[2];if(s&&s.options[0])s.options[0].text='All formats';var st=document.createElement('style');st.textContent='.altrioSuggest button,.altrioEmpty button{color:#173f2c!important}.altrioOrg button{color:#173f2c!important}';document.head.appendChild(st);})();
