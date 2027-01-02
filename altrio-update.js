@@ -584,3 +584,12 @@ if(typeof render==='function')render();
 setTimeout(function(){if(typeof render==='function')render();postFilter();},1200);
 setTimeout(function(){if(typeof render==='function')render();postFilter();},3500);
 })();
+
+(function(){
+function sweep(){
+[].slice.call(document.querySelectorAll('button')).forEach(function(b){if(/\bNearby\b/.test(b.textContent))b.remove();});
+[].slice.call(document.querySelectorAll('.card img,.card .thumb,#cards img,.altrioOrg img,#altrioOrg img,article img')).forEach(function(el){el.remove();});
+}
+sweep();
+new MutationObserver(function(){sweep();}).observe(document.body,{childList:true,subtree:true});
+})();
