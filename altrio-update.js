@@ -153,3 +153,115 @@ applyNear(city,code,d.postcode||'','Near '+(city?city+(code?', '+code:''):'you')
 }).catch(nearbyFallback);
 },nearbyFallback,{timeout:8000});}
 })();
+// Altrio ranking: Recommended / Closest / Upcoming / Recently, diversity, empty suggestions.
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+var bar=document.querySelector('.altrioBar'),grid=document.querySelector('.grid'),filters=document.querySelector('.filters');
+if(!bar||!grid||!filters)return;
+var orgBox=document.querySelector('.altrioOrgs');
+var nearBtn=bar.querySelector('.altrioNear'),status=bar.querySelector('.altrioStatus');
+var inputs=document.querySelectorAll('.search input');var q=inputs[0],loc=inputs[1];
+var selects=filters.querySelectorAll('select');
+var base=items.slice();base.forEach(function(a,i){a._altrioIdx=i;});
+var orgShown=24;
+var st=document.createElement('style');
+st.textContent='.altrioSortWrap{display:inline-flex;align-items:center;gap:8px;color:#5b6b5f;font-size:14px}.altrioSort{border:1px solid #cfd8cf;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:650;color:inherit;cursor:pointer}.altrioEmpty{margin:18px 0;padding:22px;border:1px solid #e3e8e3;border-radius:16px;background:#fbfdfb}.altrioEmpty p{margin:0 0 14px}.altrioEmpty button,.altrioSuggest button{border:1px solid #cfd8cf;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer;margin:0 8px 8px 0}.altrioSuggest{margin:14px 0}';
+document.head.appendChild(st);
+var wrap=document.createElement('label');wrap.className='altrioSortWrap';
+wrap.innerHTML='Sort <select class="altrioSort" aria-label="Sort results"><option value="recommended">Recommended</option><option value="closest">Closest</option><option value="upcoming">Upcoming</option><option value="recently">Recently</option></select>';
+bar.insertBefore(wrap,nearBtn);
+var sortSel=wrap.querySelector('.altrioSort');
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function nextDate(a){if(!a.slots||!a.slots.length)return Infinity;var ds=a.slots.map(function(s){return Date.parse(typeof s==='string'?s:(s.date||s.start||s.when||''));}).filter(function(d){return !isNaN(d)&&d>=Date.now()-86400000;});return ds.length?Math.min.apply(null,ds):Infinity;}
+function nearInfo(){
+var t=status?status.textContent:'';var m=t.match(/Near (.+?), ([A-Z]{2})/);
+if(m)return{city:m[1],state:m[2],zip:''};
+var v=loc?loc.value.trim():'';var zip=(v.match(/\d{5}/)||[''])[0];
+if(zip)return{city:'',state:'',zip:zip};
+if(/^[A-Za-z]{2}$/.test(v))return{city:'',state:v.toUpperCase(),zip:''};
+return{city:v,state:'',zip:''};}
+function closeScore(a){var n=nearInfo();if(!n.city&&!n.state&&!n.zip)return /remote/i.test(a.mode||'')?1:0;
+if(n.city&&a.city&&a.city.toLowerCase()===n.city.toLowerCase()&&(!n.state||a.state===n.state))return 4;
+if(n.zip&&a.zip&&String(a.zip).slice(0,3)===n.zip.slice(0,3))return 3;
+if(n.state&&a.state===n.state)return 2;
+if(/remote/i.test(a.mode||''))return 1;return 0;}
+function recommended(){
+var pool=base.slice(),picked=[],orgC={},catC={},cityC={};
+while(pool.length){var best=0,bestScore=-Infinity;
+for(var i=0;i<pool.length;i++){var a=pool[i];var nd=nextDate(a);var days=isFinite(nd)?(nd-Date.now())/86400000:999;
+var s=120-a._altrioIdx*0.25+(days<=90?18-Math.max(days,0)*0.1:0)+(/role/i.test(a.kind||'')?8:0)+closeScore(a)*5-(orgC[a.org]||0)*35-(catC[a.cat]||0)*7-(cityC[a.city]||0)*5;
+if(s>bestScore){bestScore=s;best=i;}}
+var chosen=pool.splice(best,1)[0];picked.push(chosen);
+orgC[chosen.org]=(orgC[chosen.org]||0)+1;catC[chosen.cat]=(catC[chosen.cat]||0)+1;cityC[chosen.city]=(cityC[chosen.city]||0)+1;}
+return picked;}
+var recOrder=recommended();var recIdx={};recOrder.forEach(function(a,i){recIdx[a._altrioIdx]=i;});
+function sorted(mode){
+if(mode==='closest')return base.slice().sort(function(a,b){return closeScore(b)-closeScore(a)||recIdx[a._altrioIdx]-recIdx[b._altrioIdx];});
+if(mode==='upcoming')return base.slice().sort(function(a,b){return nextDate(a)-nextDate(b)||a._altrioIdx-b._altrioIdx;});
+if(mode==='recently')return base.slice();
+return recommended();}
+function selText(i){var s=selects[i];return s&&s.selectedIndex>=0?s.options[s.selectedIndex].text.trim():'';}
+var stateMap={};
+'Alabama:AL,Alaska:AK,Arizona:AZ,Arkansas:AR,California:CA,Colorado:CO,Connecticut:CT,Delaware:DE,District of Columbia:DC,Florida:FL,Georgia:GA,Hawaii:HI,Idaho:ID,Illinois:IL,Indiana:IN,Iowa:IA,Kansas:KS,Kentucky:KY,Louisiana:LA,Maine:ME,Maryland:MD,Massachusetts:MA,Michigan:MI,Minnesota:MN,Mississippi:MS,Missouri:MO,Montana:MT,Nebraska:NE,Nevada:NV,New Hampshire:NH,New Jersey:NJ,New Mexico:NM,New York:NY,North Carolina:NC,North Dakota:ND,Ohio:OH,Oklahoma:OK,Oregon:OR,Pennsylvania:PA,Rhode Island:RI,South Carolina:SC,South Dakota:SD,Tennessee:TN,Texas:TX,Utah:UT,Vermont:VT,Virginia:VA,Washington:WA,West Virginia:WV,Wisconsin:WI,Wyoming:WY'.split(',').forEach(function(p){var a=p.split(':');stateMap[a[0].toLowerCase()]=a[1];});
+function matches(a){
+var cause=selText(0);
+if(cause&&!/^all/i.test(cause)){var cn=norm(a.cat),wn=norm(cause);var food=(cn==='foodsecurity'&&wn==='foodinsecurity');if(!food&&cn.indexOf(wn)<0&&wn.indexOf(cn)<0)return false;}
+var state=selText(1);
+if(state&&!/^all/i.test(state)){var code=stateMap[state.toLowerCase()]||state;if(a.state!==code)return false;}
+var format=selText(2);
+if(format&&!/^all/i.test(format)&&norm(a.mode)!==norm(format))return false;
+var show=selText(3);
+if(show&&!/^all/i.test(show)&&norm(a.kind)!==norm(show))return false;
+var hay=[a.name,a.org,a.cat,a.city,a.state,a.zip,a.mode,a.desc].join(' ').toLowerCase();
+if(q&&q.value.trim()&&hay.indexOf(q.value.trim().toLowerCase())<0)return false;
+if(loc&&loc.value.trim()){var lv=loc.value.trim().toLowerCase();var lc=stateMap[lv];if(lc){if(a.state!==lc)return false;}else if(hay.indexOf(lv)<0)return false;}
+return true;}
+function suggestHTML(){
+return '<div class="altrioSuggest"><button type="button" data-suggest="clear">Clear filters</button><button type="button" data-suggest="remote">Show remote roles</button><button type="button" data-suggest="orgs">Browse organizations</button></div>';}
+function renderOrgsRanked(){
+if(!orgBox)return;
+var map={},list=[];
+base.forEach(function(a){if(!a.org||!matches(a))return;var o=map[a.org];if(!o){o=map[a.org]={org:a.org,count:0,places:{},cats:{},score:0,earliest:Infinity,minIdx:a._altrioIdx};list.push(o);}o.count++;o.score=Math.max(o.score,closeScore(a));o.earliest=Math.min(o.earliest,nextDate(a));o.minIdx=Math.min(o.minIdx,a._altrioIdx);var place=a.city?(a.city+(a.state?', '+a.state:'')):(/remote/i.test(a.mode||'')?'Remote':'');if(place)o.places[place]=1;if(a.cat)o.cats[a.cat]=1;});
+var mode=sortSel.value;
+list.sort(function(x,y){
+if(mode==='closest')return y.score-x.score||y.count-x.count||x.org.localeCompare(y.org);
+if(mode==='upcoming')return x.earliest-y.earliest||y.count-x.count||x.org.localeCompare(y.org);
+if(mode==='recently')return x.minIdx-y.minIdx;
+return y.count-x.count||x.earliest-y.earliest||x.org.localeCompare(y.org);});
+var html='<p class="altrioCount">'+list.length.toLocaleString()+' organizations — tap one to see its opportunities.</p>';
+list.slice(0,orgShown).forEach(function(o){var meta=Object.keys(o.places).slice(0,2).concat(Object.keys(o.cats).slice(0,1)).join(' · ');
+html+='<div class="altrioOrg"><div><button type="button" data-org="'+esc(o.org)+'">'+esc(o.org)+'</button><div class="altrioOrgMeta">'+esc(meta)+'</div></div><span>'+o.count+(o.count===1?' opportunity':' opportunities')+'</span></div>';});
+if(!list.length)html+='<p class="altrioCount">No organizations match. Try one of these:</p>'+suggestHTML();
+if(list.length>orgShown)html+='<button type="button" class="altrioMore" data-rankmore="1">Show more organizations</button>';
+orgBox.innerHTML=html;}
+var emptyBox=document.createElement('div');emptyBox.className='altrioEmpty';emptyBox.hidden=true;
+emptyBox.innerHTML='<p><strong>No matches yet.</strong> Try clearing a filter, widening the location, or browsing remote roles and organizations.</p>'+suggestHTML();
+grid.parentNode.insertBefore(emptyBox,grid.nextSibling);
+function checkEmpty(){var has=grid.querySelector('.card');emptyBox.hidden=!!has||grid.hidden;}
+new MutationObserver(function(){setTimeout(checkEmpty,0);}).observe(grid,{childList:true,subtree:true});
+function apply(){
+var arr=sorted(sortSel.value);items.length=0;arr.forEach(function(a){items.push(a);});
+orgShown=24;
+if(orgBox&&!orgBox.hidden)renderOrgsRanked();
+else if(typeof render==='function')render();
+setTimeout(checkEmpty,0);}
+function clearFilters(){if(q)q.value='';if(loc)loc.value='';Array.prototype.forEach.call(selects,function(s){s.selectedIndex=0;});}
+function suggest(kind){
+if(kind==='clear'){clearFilters();apply();}
+else if(kind==='remote'){if(q)q.value='';if(loc)loc.value='';if(selects[1])selects[1].selectedIndex=0;
+if(selects[2]){for(var i=0;i<selects[2].options.length;i++){if(/remote/i.test(selects[2].options[i].text))selects[2].selectedIndex=i;}}
+var opp=bar.querySelector('[data-m="opp"]');if(orgBox&&!orgBox.hidden&&opp)opp.click();apply();}
+else if(kind==='orgs'){clearFilters();var org=bar.querySelector('[data-m="org"]');if(org)org.click();setTimeout(renderOrgsRanked,0);}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-suggest]');if(b)suggest(b.getAttribute('data-suggest'));});
+if(orgBox)orgBox.addEventListener('click',function(e){var b=e.target.closest('[data-rankmore]');if(b){orgShown+=24;renderOrgsRanked();}});
+sortSel.addEventListener('change',function(){
+if(sortSel.value==='closest'&&nearBtn&&!/on/i.test(nearBtn.textContent)){apply();nearBtn.click();}
+else apply();});
+if(nearBtn)nearBtn.addEventListener('click',function(){setTimeout(function(){
+if(/on/i.test(nearBtn.textContent)||/Finding/i.test(status.textContent))sortSel.value='closest';
+else{sortSel.value='recommended';apply();}},0);});
+bar.querySelectorAll('.altrioToggle button').forEach(function(b){b.addEventListener('click',function(){orgShown=24;setTimeout(function(){if(orgBox&&!orgBox.hidden)renderOrgsRanked();checkEmpty();},0);});});
+[q,loc].concat(Array.prototype.slice.call(selects)).forEach(function(el){if(el){el.addEventListener('input',function(){orgShown=24;setTimeout(function(){if(orgBox&&!orgBox.hidden)renderOrgsRanked();checkEmpty();},0);});el.addEventListener('change',function(){orgShown=24;setTimeout(function(){if(orgBox&&!orgBox.hidden)renderOrgsRanked();checkEmpty();},0);});}});
+apply();
+})();
