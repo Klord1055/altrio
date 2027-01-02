@@ -2,11 +2,11 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
-var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';var steps=document.createElement('p');steps.className='plainSteps';steps.innerHTML='<b>Pick</b> a cause, city, or remote. &nbsp;<b>Tap</b> a role. &nbsp;<b>Apply</b> on the host site.';steps.style.cssText='font-size:1.15rem;line-height:1.5;margin:12px 0 18px;max-width:34rem';if(h1&&h1.parentNode)h1.parentNode.insertBefore(steps,h1.nextSibling);var hero=$('.heroPhoto');
+var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';var steps=document.createElement('p');steps.className='plainSteps';steps.innerHTML='<b>Pick</b> a cause, city, or remote. &nbsp;<b>Tap</b> a role. &nbsp;<b>Apply</b> on the host site.';steps.style.cssText='font-size:1.15rem;line-height:1.5;margin:12px auto 18px;text-align:center;max-width:34rem';if(h1&&h1.parentNode)h1.parentNode.insertBefore(steps,h1.nextSibling);var hero=$('.heroPhoto');
 if(hero){var el=hero;for(var i=0;i<5&&el;i++){el.style.background='transparent';el.style.backgroundColor='transparent';el=el.parentElement}
-if(hero)hero.style.display='none';document.querySelectorAll('.hero img,.heroPhoto').forEach(function(i){i.style.display='none'});if(0)hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
+if(hero)hero.style.cssText='display:block;margin:0 auto;width:min(220px,60%);height:auto;background:transparent';if(0)hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
 var st=document.createElement('style');
-st.textContent='.hero{text-align:center}.hero h1,h1{text-align:center}.hero img,.heroPhoto{display:none!important}.card img,.card .photo,.card .thumb{display:none!important}'
+st.textContent='.hero{text-align:center}.hero h1,h1{text-align:center}.heroPhoto{display:block!important;margin:0 auto;width:min(220px,60%);height:auto}.card img,.card .photo,.card .thumb{display:none!important}'
 +'.card details summary{display:inline-flex!important;align-items:center;gap:6px;list-style:none;cursor:pointer}'
 +'.card details summary::-webkit-details-marker{display:none}'
 +'.card details summary::after{content:"\203A";display:inline-block;align-self:center;line-height:1;font-size:1.15em;font-weight:700;transition:transform .15s}'
