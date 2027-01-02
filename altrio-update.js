@@ -15,9 +15,10 @@ st.textContent='.card img,.card .photo,.card .thumb{display:none!important}'
 +'.viewToggle button[aria-pressed="true"]{background:#1d6b4f;color:#fff}'
 +'.orgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}'
 +'.orgCard{text-align:left;padding:14px;border:1px solid #d8e2dc;border-radius:12px;background:#fff;cursor:pointer;font:inherit}'
-+'.orgCard b{display:block;margin-bottom:4px}.orgCard span{opacity:.75;font-size:.92em}';
++'.orgCard b{display:block;margin-bottom:4px}.orgCard span{opacity:.75;font-size:.92em}'
++'@media(max-width:640px){.orgGrid{grid-template-columns:1fr}.viewToggle{gap:6px}.viewToggle label{flex:1}.viewToggle select{width:100%}.card{padding:14px}}';
 document.head.appendChild(st);
-function grammar(){document.querySelectorAll('#searchhelp,#status,.count').forEach(function(n){if(/\b1 results\b/.test(n.textContent))n.textContent=n.textContent.replace(/\b1 results\b/g,'1 result')})}
+function grammar(){document.querySelectorAll('.card summary').forEach(function(s){if(s.textContent.indexOf('\u2304')>-1)s.innerHTML=s.innerHTML.replace(/\u2304/g,'')});document.querySelectorAll('#searchhelp,#status,.count').forEach(function(n){if(/\b1 results\b/.test(n.textContent))n.textContent=n.textContent.replace(/\b1 results\b/g,'1 result')})}
 new MutationObserver(grammar).observe(document.body,{childList:true,subtree:true,characterData:true});grammar();
 if(typeof items==='undefined'||typeof render!=='function')return;
 var filters=$('.filters'),grid=$('#cards')||$('.grid');if(!filters||!grid)return;
@@ -87,7 +88,7 @@ function parse(txt){
   line=line.trim();if(!line)return;
   var cells=null;
   if(line.charAt(0)==='|'&&/\|\s*\d+\s*\|/.test(line))cells=line.split('|').slice(1,-1).map(function(c){return c.trim()}).slice(1);
-  else if(/^\d+[.)]\s/.test(line)&&line.indexOf('|')>-1)cells=line.replace(/^\d+[.)]\s*/,'').split('|').map(function(c){return c.trim()});
+  else if(line.indexOf('|')>-1&&/https?:\/\//.test(line))cells=line.replace(/^\d+[.)]\s*/,'').split('|').map(function(c){return c.trim()});
   if(!cells||cells.length<3)return;
   var joined=cells.join(' | ');
   var um=joined.match(/https?:\/\/[^\s|)]+/);var url=um?um[0].replace(/[.,]$/,''):'';
@@ -113,7 +114,7 @@ function parse(txt){
  return out;
 }
 var today=new Date();today.setHours(0,0,0,0);
-Promise.all(['altrio-grok41.txt','altrio-perp34.txt'].map(function(f){
+Promise.all(['altrio-grok41.txt','altrio-perp34.txt','altrio-extra.txt','altrio-perp-extra.txt'].map(function(f){
  return fetch(f,{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})}))
 .then(function(texts){
  var seen={},urls={};
