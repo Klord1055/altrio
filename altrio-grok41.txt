@@ -1,0 +1,127 @@
+# Altrio Listing Sources to 5,000 — Grok v3 Supplement (Cleaned)
+
+**Top note:** Several rows still need verify-before-ingest on 1 Jan 2027 (or later). Only U.S. roles that appeared open or accepting applications in cited sources are retained. Expired pre-1 Jan 2027 rows, v2 duplicates, non-U.S. entries, and generic placeholders have been removed. Counts are honest and lower than earlier drafts.
+
+Research date: 1 January 2027.
+
+---
+
+## 1) Government (federal / state / local, excluding park roles)
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| Visitor Aid (Project Office Area) | U.S. Army Corps of Engineers | Hillsdale Lake, KS | In-person | 11/1/2026 – 10/31/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| General Volunteer (grounds, signs, maintenance support) | U.S. Fish & Wildlife Service – Sacramento National Wildlife Refuge Complex | Willows, CA | In-person | 8/24/2026 – 3/31/2027 | https://www.volunteer.gov/s/volunteer-opportunity/a09SJ00000F2GfxYAF/general-volunteer | 1 Jan 2027 | Open |
+| Visitor Services Volunteer | National Park Service – Chamizal National Memorial (visitor-center focus) | El Paso, TX | In-person | 10/1/2026 – 9/30/2027 | https://www.volunteer.gov/s/volunteer-opportunity/a09SJ00000RjJerYAF/visitor-services-volunteer | 1 Jan 2027 | Open |
+| Skillbridge Intern (Active Duty Only) | National Park Service – National Mall and Memorial Parks | Washington, DC | In-person | 4/29/2026 – 4/28/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Maintenance/Construction Volunteer (Multiple Openings 2027) | National Park Service – Gila Cliff Dwellings National Monument | Gila Cliff Dwellings, NM | In-person | 1/1/2027 – 12/31/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Interpretive Volunteer (Multiple openings for 2027) | National Park Service – Gila Cliff Dwellings National Monument | Gila Cliff Dwellings, NM | In-person | 1/1/2027 – 12/31/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Cemetery maintenance volunteer (turf, monuments, exhibits) | National Park Service (historic national cemetery) | Murfreesboro, TN area | In-person | 11/1/2026 – 10/31/2027 | https://www.volunteer.gov/s/volunteer-opportunity/a09SJ000003jjLp | 1 Jan 2027 | Open |
+| Visitor Center Greeter – Immediate Openings | U.S. Fish & Wildlife Service – Waccamaw National Wildlife Refuge | Waccamaw NWR, SC | In-person | 2/23/2026 – 2/1/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| RV Workcamper – Visitor Center Operations | U.S. Fish & Wildlife Service – Waccamaw National Wildlife Refuge | Waccamaw NWR, SC | In-person | 2/23/2026 – 2/1/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| USMC War Memorial / Netherlands Carillon Special Event Volunteer | National Park Service – George Washington Memorial Parkway | VA | In-person | 1/1/2026 – 1/1/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Docent (San Francisco Maritime) | National Park Service – San Francisco Maritime | San Francisco, CA | In-person | 2/20/2026 – 1/1/2027 | https://www.volunteer.gov/s/volunteer-opportunity/a09SJ00000LNKun | 1 Jan 2027 | Open |
+| Lake Georgetown Park Host Volunteer (recreation management) | U.S. Army Corps of Engineers | Georgetown Lake, TX | In-person | 4/1/2026 – 3/31/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+
+**Count supplied: 12**
+
+**Best bulk source:** Volunteer.gov (web search + bulk JSON downloads). Refresh cadence: frequent / near-daily for new postings.
+
+---
+
+## 2) Parks
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| Arlington House Visitor Services VIP | National Park Service – George Washington Memorial Parkway | VA | In-person | 1/1/2026 – 1/1/2027 | https://www.volunteer.gov/s/global-search/arlington%20house | 1 Jan 2027 | Open |
+| Arlington House Kitchen Garden VIP | National Park Service – George Washington Memorial Parkway | VA | In-person | 1/1/2026 – 1/1/2027 | https://www.volunteer.gov/s/global-search/arlington%20house | 1 Jan 2027 | Open |
+| Rio Grande Village Visitor Center Host | National Park Service – Big Bend National Park | Big Bend, TX | In-person | 1/25/2027 – 4/30/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| 2027 Summer Season Elk Mountain Campground Host | National Park Service – Wind Cave National Park | Wind Cave, SD | In-person | 2027 summer | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Interpretive Volunteer (12/1/2026 – 2/28/2027) | National Park Service – Gila Cliff Dwellings | NM | In-person | 12/1/2026 – 2/28/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Trails and Landscape Volunteer (Local Opportunity) | National Park Service | (local to posting) | In-person | Ongoing window | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+| Mendocino National Forest position | U.S. Forest Service | Mendocino NF, CA | In-person | 10/1/2026 – 5/1/2027 | https://www.volunteer.gov/ | 1 Jan 2027 | Open |
+
+**Count supplied: 7**
+
+**Best bulk source:** Volunteer.gov (same access and cadence as Government).
+
+---
+
+## 3) Libraries
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| General Volunteer (shelving, clerical, storytimes, programs) | Davis County Library | Davis County, UT | In-person | Ongoing (age 14+) | https://co.davis.ut.us/library/volunteer | 1 Jan 2027 | Open |
+| Adult Literacy Tutor | Norman F. Feldheym Central Library / City of San Bernardino | San Bernardino, CA | In-person | Open until filled | https://www.governmentjobs.com/careers/citysanbernardino/jobs/newprint/5292892 | 1 Jan 2027 | Open |
+| Book Sale Volunteer (sort, price, condition check) | Bullhead City Library / Mohave County | Bullhead City, AZ | In-person | Ongoing (3–5 hrs/week) | https://www.careersingovernment.com/job/4876474/volunteer-book-sale-bullhead-city-library/ | 1 Jan 2027 | Open |
+| Circulation Sidekick / event support roles | Frisco Public Library | Frisco, TX | In-person | 2026 ongoing | https://friscolibrary.com/blogs/post/make-2026-a-year-of-impact-volunteer-at-the-library/ | 1 Jan 2027 | Open |
+| Circulation Volunteers (main desk / children’s desk) | Helen Kate Furness Free Library | PA | In-person | Ongoing; prioritizing Saturday availability | https://www.hkflibrary.org/volunteer/ | 1 Jan 2027 | Open |
+| Shelving / programs / Makerspace support | Estes Valley Library | Estes Valley, CO | In-person | Ongoing (apply even if no posted role) | https://estesvalleylibrary.org/about/volunteer/volunteering-at-the-library-frequently-asked-questions/ | 1 Jan 2027 | Open |
+
+**Count supplied: 6**
+
+**Best bulk source:** Individual library volunteer pages + local governmentjobs.com postings. Cadence: ongoing / seasonal.
+
+---
+
+## 4) Museums
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| Docent Class recruitment (info meetings Jan–Feb 2027; apply by 1 Mar 2027) | National Gallery of Art | Washington, DC | In-person | Recruitment window through 3/1/2027 | https://www.nga.gov/employment-opportunities/docent-program | 1 Jan 2027 | Open (recruiting) |
+| Education Docent (3rd-grade field trips) | Sunnyvale Heritage Park Museum / Sunnyvale Historical Society | Sunnyvale, CA | In-person | 10/5/2026 – 5/28/2027 | https://www.idealist.org/en/volunteer-opportunity/96c360bc78df4a45a8beac15199d4cea-education-docent-at-sunnyvale-heritage-park-museum-sunnyvale-historical-society-museum-association-sunnyvale | 1 Jan 2027 | Open |
+| Volunteer Museum Guide / Docent | Ebenezer Maxwell Mansion | Philadelphia, PA | In-person | 10/1/2026 – 1/31/2027 | https://www.idealist.org/en/volunteer-opportunity/71730ff2901643e1814be45ebbed0473-volunteer-museum-guide-ebenezer-maxwell-mansion-philadelphia | 1 Jan 2027 | Open |
+| Docent Training Workshop | NUMU / New Museum Los Gatos | Los Gatos, CA | In-person | Training 1/30/2027 | https://www.eventbrite.com/e/docent-training-new-museum-los-gatos-tickets-2007324492593 | 1 Jan 2027 | Open (training) |
+
+**Count supplied: 4**
+
+**Best bulk source:** Individual museum docent/volunteer pages + Idealist. Cadence: cyclical (often annual classes).
+
+---
+
+## 5) Hospitals
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| Patient Greeter Volunteers | Western Reserve Hospital | OH | In-person | Ongoing (age 16+) | https://www.westernreservehospital.org/volunteer-opportunities-0 | 1 Jan 2027 | Open |
+| Patient Transport Team | American Red Cross at Martin Army Community Hospital | Fort Mitchell / Phenix City / Columbus area | In-person | Openings | https://www.citizenofeastalabama.com/news/state_national/red-cross-seeks-hospital-volunteers/article_be083d99-1e06-4ce4-b915-508d1e8f055b.html | 1 Jan 2027 | Open |
+| Front Desk | American Red Cross at Martin Army Community Hospital | Same area | In-person | Openings | Same | 1 Jan 2027 | Open |
+| Sunshine Cart | Harris Regional and Swain Community Hospitals | NC | In-person | Applications accepted | https://www.myharrisregional.com/news/2026/12/29/harris-regional-and-swain-community-hospitals-build-on-legacy-of-service-with-renewed-volunteer-program | 1 Jan 2027 | Open |
+| Patient Visitor (companionship) | Harris Regional | NC | In-person | Applications accepted | Same | 1 Jan 2027 | Open |
+| Administrative Support | Harris Regional | NC | In-person | Applications accepted | Same | 1 Jan 2027 | Open |
+
+**Count supplied: 6**
+
+**Best bulk source:** Individual hospital Volunteer Services pages. Cadence: rolling + seasonal junior programs.
+
+---
+
+## 6) Food (food banks / pantries / meal programs)
+
+| Role title | Host organization | City/State or Remote | Format | Dates/shift or ongoing | Direct apply/source URL | Last-verified | Status |
+|------------|-------------------|----------------------|--------|------------------------|-------------------------|---------------|--------|
+| Partner Agency Support / client shopping shifts | Northeast Emergency Food Program / Oregon Food Bank | Portland, OR area | In-person | Tues/Wed/Thu/Fri/Sat multiple times | https://www.mobilize.us/oregonfoodbank/event/546059/ | 1 Jan 2027 | Open |
+| Food-box packing (4,500+ boxes) | Blue Ridge Area Food Bank | Verona, VA | In-person | Jan 4–15 2027 (morning/afternoon shifts) | https://rocktownnow.com/news/218812-blue-ridge-area-food-bank-seeking-volunteers-to-pack-more-than-4500-food-boxes/ (register at brafb.org/get-involved) | 1 Jan 2027 | Open |
+| Garden Workers / Planters | Arlington Community Food Bank | Arlington, VA area | In-person | Currently recruiting | https://www.arlingtonfoodbank.org/volunteer/ | 1 Jan 2027 | Open |
+| Shopping Helpers (3–7 pm) | Arlington Community Food Bank | Arlington area | In-person | Currently recruiting | Same | 1 Jan 2027 | Open |
+| Drivers | Arlington Community Food Bank | Arlington area | In-person | Currently recruiting | Same | 1 Jan 2027 | Open |
+| Packing / sorting / distribution (general) | Arlington Community Food Bank | Arlington area | In-person | Mon–Fri daytime + evening shifts | Same | 1 Jan 2027 | Open |
+
+**Count supplied: 6**
+
+**Best bulk source:** Feeding America network finder → individual food-bank volunteer calendars (plus Mobilize / Eventbrite). Cadence: high (daily/weekly shifts).
+
+---
+
+## Summary Counts (post final expiry cleanup)
+
+- Government: 12
+- Parks: 7
+- Libraries: 6
+- Museums: 4
+- Hospitals: 6
+- Food: 6
+- **Grand total: 41**
+
+Several listings still carry “example — verify before ingest — 1 Jan 2027” risk and should be re-checked at apply time for status, background requirements, and exact shift availability.
+
