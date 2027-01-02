@@ -421,3 +421,40 @@ items[k]=function(){for(var i=0;i<arguments.length;i++)clean2(arguments[i]);retu
 });
 if(typeof render==='function')render();
 })();
+
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+var sel=document.querySelector('#sortSel');
+function isDefault(){return !sel||!sel.value||sel.value==='recommended';}
+function score(a,idx,orgCount){
+var s=-idx*0.01,k=String(a.kind||'');
+if(k==='Role')s+=30;else if(k==='Federal role')s+=26;
+else if(k==='Directory')s+=6;else if(k==='State referral')s+=4;
+else if(k==='Previous listing')s-=20;
+if(a.org)s+=Math.min((orgCount[a.org]||1)-1,5)*4;
+var t=[a.name,a.desc,a.time,a.sched,a.extra].join(' ').toLowerCase();
+if(/ongoing|recurring|weekly|monthly|regular|per week|hrs\/wk|hours? (per|a) week|long[- ]term|on[- ]demand|anytime|flexible/.test(t))s+=35;
+var n=(a.slots&&a.slots.length)||0;
+if(n===0)s+=18;else if(n>=4)s+=14;else if(n>=2)s+=6;else s-=30;
+if(/one[- ]time|one[- ]day|single[- ]day|day of service|pop[- ]up|one[- ]off/.test(t))s-=35;
+if(a.starts&&a.ends&&a.starts===a.ends)s-=25;
+return s;
+}
+var pending=false;
+function rank(){
+if(!isDefault())return;
+var orgCount={};
+items.forEach(function(a){if(a&&a.org)orgCount[a.org]=(orgCount[a.org]||0)+1;});
+var scored=items.map(function(a,i){return {a:a,s:score(a||{},i,orgCount)};});
+scored.sort(function(x,y){return y.s-x.s;});
+for(var i=0;i<scored.length;i++)items[i]=scored[i].a;
+if(typeof render==='function')render();
+}
+function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;rank();},0);}
+['push','unshift'].forEach(function(k){
+var orig=items[k];
+items[k]=function(){var r=orig.apply(items,arguments);schedule();return r;};
+});
+document.addEventListener('change',function(){schedule();});
+rank();
+})();
