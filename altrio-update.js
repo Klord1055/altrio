@@ -20,7 +20,7 @@ st.textContent='.card img,.card .photo,.card .thumb{display:none!important}'
 document.head.appendChild(st);
 function grammar(){document.querySelectorAll('.card summary').forEach(function(s){if(s.textContent.indexOf('\u2304')>-1)s.innerHTML=s.innerHTML.replace(/\u2304/g,'')});document.querySelectorAll('#searchhelp,#status,.count').forEach(function(n){if(/\b1 results\b/.test(n.textContent))n.textContent=n.textContent.replace(/\b1 results\b/g,'1 result')})}
 new MutationObserver(grammar).observe(document.body,{childList:true,subtree:true,characterData:true});grammar();
-if(typeof items==='undefined'||typeof render!=='function')return;
+var items=window.items||[];var render=window.render||function(){};
 var filters=$('.filters'),grid=$('#cards')||$('.grid');if(!filters||!grid)return;
 var keyword=$('#keyword');
 var bar=document.createElement('div');bar.className='viewToggle';
@@ -125,7 +125,7 @@ Promise.all(['altrio-grok41.txt','altrio-perp34.txt','altrio-extra.txt','altrio-
   var k=norm(a.name)+'|'+norm(a.org);if(seen[k])return;
   if(a.links[0]&&urls[urlKey(a.links[0])])return;
   seen[k]=1;if(a.links[0])urls[urlKey(a.links[0])]=1;fresh.push(a)})});
- if(fresh.length){items.unshift.apply(items,fresh);original=items.slice();}
+ window.__fresh=fresh;function addFresh(){var cur=window.items||items;var have={};cur.forEach(function(a){have[norm(a.name)+'|'+norm(a.org)]=1});var add=fresh.filter(function(a){return !have[norm(a.name)+'|'+norm(a.org)]});if(add.length){cur.unshift.apply(cur,add);items=cur;original=cur.slice();render();grammar()}}addFresh();setInterval(addFresh,3000);
  var p=new URLSearchParams(location.search);
  if(p.get('sort')){$('#sortSel').value=p.get('sort');applySort(p.get('sort'))}else render();
  if(p.get('view')==='orgs')setView('orgs',false);
