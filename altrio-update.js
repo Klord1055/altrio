@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
-var hero=$('.heroPhoto');
+var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';var steps=document.createElement('p');steps.className='plainSteps';steps.innerHTML='<b>Pick</b> a cause, city, or remote. &nbsp;<b>Tap</b> a role. &nbsp;<b>Apply</b> on the host site.';steps.style.cssText='font-size:1.15rem;line-height:1.5;margin:12px 0 18px;max-width:34rem';if(h1&&h1.parentNode)h1.parentNode.insertBefore(steps,h1.nextSibling);var hero=$('.heroPhoto');
 if(hero){var el=hero;for(var i=0;i<5&&el;i++){el.style.background='transparent';el.style.backgroundColor='transparent';el=el.parentElement}
 hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
 var st=document.createElement('style');
