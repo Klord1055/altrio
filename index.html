@@ -302,7 +302,7 @@ function search(list,q,loc,state,mode,kind,cat,day){
  if(!where){let m=v.match(/(?:^| )(?:near|in|around) (.+)$/);let known=x=>places[x]||stateCode(x)||/^\d{5}$/.test(x)||list.some(a=>norm(a.city)===x);if(m&&m[1]!=='me'&&known(m[1])){where=m[1];v=v.slice(0,m.index)}else if(known(v)){where=v;v=''}}
  let code=stateCode(where),tail=where.split(' ').pop()
  if(!code&&where.includes(' ')&&stateCode(tail)){code=stateCode(tail);where=where.slice(0,-tail.length).trim()}
- let region=code||places[where];if(where&&!region&&!list.some(a=>[a,...(a.extra||[])].some(x=>x.zip===where||norm(x.city)===where))){return[[],'No listings matched '+where+'. ';where='';code=''}let terms=v.split(' ').filter(w=>w&&!/^(i|want|would|like|to|for|with|the|a|an|and|on|near|me|my|find|please|opportunities|opportunity|help|volunteer|volunteering|virtual|online|remote|weekends?|in|person)$/.test(w)).map(stem)
+ let region=code||places[where];if(where&&!region&&!list.some(a=>[a,...(a.extra||[])].some(x=>x.zip===where||norm(x.city)===where))){return[[],'No listings matched '+where+'. '];where='';code=''}let terms=v.split(' ').filter(w=>w&&!/^(i|want|would|like|to|for|with|the|a|an|and|on|near|me|my|find|please|opportunities|opportunity|help|volunteer|volunteering|virtual|online|remote|weekends?|in|person)$/.test(w)).map(stem)
  let res=[]
  for(let a of list){
  if(!visibleOn(a,day)||state&&a.state!==state||mode&&mode!==a.mode||remote&&a.mode!=='Remote'||inperson&&a.mode&&a.mode!=='In-person'||kind&&kind!==a.kind||cat&&a.cat!==cat)continue
@@ -387,4 +387,4 @@ let last=today()
 function check(){if(last!==today()){last=today();render(true);refresh()}}
 setInterval(check,60000);document.addEventListener('visibilitychange',check)
 if(typeof navigator!=='undefined'&&navigator.onLine&&latest!==today())refresh()
-</script><script>try{window.items=items;window.render=render}catch(e){}</script><script src="altrio-update.js?v=20270101toggle6"></script><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="altrioWhiteToAlpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 0 3"/></filter></defs></svg></body></html>
+</script><script>try{window.items=items;window.render=render}catch(e){}</script><script src="altrio-update.js?v=20270101toggle7"></script><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="altrioWhiteToAlpha" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -1 -1 -1 0 3"/></filter></defs></svg></body></html>
