@@ -184,7 +184,7 @@ cards.parentNode.insertBefore(emptyBox,orgResults.nextSibling);
 function field(id){var el=document.getElementById(id);return el?el.value.trim():''}
 function orgOf(x){return (x.org||'').trim()||'Other organizations'}
 function hay(x){return (x.text||[x.name,x.org,x.desc,x.cat,x.mode,x.kind,x.commitment,x.location,x.state,x.age].join(' ')).toLowerCase()}
-function matches(x){
+function visible(x){var d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if([x.until,x.deadline,x.end].some(function(v){return v&&v<day}))return false;if(x.slots&&x.slots.length&&!x.slots.some(function(s){return String(s).slice(0,10)>=day}))return false;return true} function matches(x){if(!visible(x))return false;
 var q=field('keyword').toLowerCase(),loc=field('location').toLowerCase();
 var cause=field('cause'),state=field('state'),mode=field('mode'),kind=field('kind');
 if(q&&hay(x).indexOf(q)===-1&&!q.split(/\s+/).every(function(w){return hay(x).indexOf(w)>-1}))return false;
