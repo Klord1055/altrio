@@ -293,3 +293,56 @@ document.querySelectorAll('.heroPhoto,img[alt*="logo" i]').forEach(function(img)
 if(img.complete&&img.naturalWidth)makeTransparent(img);
 else img.addEventListener('load',function(){makeTransparent(img);});});
 })();
+// All new Grok41 + Perplexity34 verified listings (Drive files in repo).
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+var added=[];
+function clean(s){return String(s||'').replace(/\s+/g,' ').trim();}
+function catFor(t){t=t.toLowerCase();
+if(/food bank|food insecurity|hunger|meal/.test(t))return 'Food insecurity';
+if(/national park|wildlife|forest|conservation|environment|trail|refuge|park service|fish & wildlife/.test(t))return 'Environmental conservation';
+if(/camp|youth|teen|student|school|education|tutor|mentor|entrepreneur|challenge|competition|fellowship|intern/.test(t))return 'Youth & education';
+if(/health|medical|hospital|clinic|science/.test(t))return 'Health';
+if(/veteran|cemetery|memorial/.test(t))return 'Veterans & military families';
+return 'Community';}
+function place(loc){
+loc=clean(loc);var city='',state='';
+if(/online|remote|virtual/i.test(loc))return{city:'',state:'',remote:true};
+if(/NYC|New York City/i.test(loc))return{city:'New York',state:'NY'};
+if(/upstate NY/i.test(loc))return{city:'',state:'NY'};
+if(/Washington,? DC/i.test(loc))return{city:'Washington',state:'DC'};
+var m=loc.match(/([A-Za-z .'-]+),\s*([A-Z]{2})\b/);
+if(m){city=clean(m[1].split('+')[0]);state=m[2];}
+else{var m2=loc.match(/\b([A-Z]{2})\b/);if(m2)state=m2[1];}
+return{city:city,state:state};}
+function imgFor(cat){var map={'Environmental conservation':'photo-1441974231531-c6227db76b6e','Food insecurity':'photo-1593113598332-cd288d649433','Youth & education':'photo-1503676260728-1c00da094a0b','Health':'photo-1576091160399-112ba8d25d1d','Veterans & military families':'photo-1579912437766-7896df6d3cd3','Community':'photo-1559027615-cd4628902d4a'};
+return 'https://images.unsplash.com/'+(map[cat]||map.Community)+'?auto=format&fit=crop&w=900&q=80';}
+function make(id,name,org,loc,mode,when,url,source){
+name=clean(name);org=clean(org);url=clean(url).replace(/[).,;]+$/,'');
+if(!name||!url||!/^https?:\/\//.test(url))return null;
+var p=place(loc);var remote=p.remote||/remote|online|virtual/i.test(mode+' '+when);
+var cat=catFor(name+' '+org);
+var slots=[];var dates=String(when||'').match(/\d{1,2}\/\d{1,2}\/\d{4}/g);
+if(dates&&dates.length){var d=new Date(dates[dates.length-1]);if(!isNaN(d))slots=[[d.toISOString().slice(0,10),'','']];}
+return{id:id,name:name,org:org||'Altrio verified listing',kind:'Role',cat:cat,city:p.city,state:p.state,zip:'',mode:remote?'Remote':'In person',desc:source+' verified listing. '+(when?('Timing: '+clean(when)+'. '):'')+(loc?('Location: '+clean(loc)+'.'):'')+' Apply or learn more through the official link.',url:url,links:[url],img:imgFor(cat),slots:slots};}
+function parseGrok(text){
+var out=[];var re=/\|\s*([^|\n]{3,160}?)\s*\|\s*([^|\n]{3,180}?)\s*\|\s*([^|\n]{2,80}?)\s*\|\s*(In-person|Remote|Hybrid|Virtual|Online)\s*\|\s*([^|\n]{3,80}?)\s*\|\s*(https?:\/\/[^\s|]+)/g;var m,i=0;
+while((m=re.exec(text))!==null){i++;var a=make('grok41-'+i,m[1],m[2],m[3],m[4],m[5],m[6],'Grok v3 supplement, Perplexity-verified');if(a)out.push(a);}
+return out;}
+function parsePerp(text){
+var cut=text.split(/PROVISIONAL/i)[0];var out=[];
+var re=/(?:^|[;\n])\s*(\d{1,2})\s*\|\s*([^|\n]{3,180}?)\s*\|\s*([^|\n]{2,180}?)\s*\|\s*([^|\n]{2,100}?)\s*\|\s*([^|\n]{2,120}?)\s*\|\s*(https?:\/\/[^\s|";]+)/g;var m;
+while((m=re.exec(cut))!==null){var a=make('perp34-'+m[1],m[2],m[3],m[4],'',m[5],m[6],'Perplexity 34 verified');if(a)out.push(a);}
+return out;}
+function addAll(list){
+var seen={};items.forEach(function(a){seen[(a.url||'')+'|'+(a.name||'').toLowerCase()]=1;seen[a.id]=1;});
+list.forEach(function(a){var k=a.url+'|'+a.name.toLowerCase();if(!seen[k]&&!seen[a.id]){seen[k]=1;seen[a.id]=1;added.push(a);}});
+if(added.length){added.slice().reverse().forEach(function(a){items.unshift(a);});if(typeof render==='function')render();}}
+function reAdd(){var missing=added.filter(function(a){return items.indexOf(a)<0;});if(missing.length){missing.slice().reverse().forEach(function(a){items.unshift(a);});if(typeof render==='function')render();}}
+document.addEventListener('change',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('altrioSort'))setTimeout(reAdd,0);});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.altrioNear'))setTimeout(reAdd,50);});
+Promise.all([
+fetch('altrio-grok41.txt').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}),
+fetch('altrio-perp34.txt').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';})
+]).then(function(texts){addAll(parsePerp(texts[1]).concat(parseGrok(texts[0])));});
+})();
