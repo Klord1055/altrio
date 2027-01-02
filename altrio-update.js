@@ -285,7 +285,7 @@ if(current.length!==all.length){all=current.slice();if(view==='organizations')re
 (function(){
 var label='Federal data '+'updates';
 document.querySelectorAll('summary').forEach(function(s){
-if(s.textContent.trim()===label){
+if(s.textContent.trim().indexOf(label)===0){
 var d=s.closest('details');
 var box=d?d.parentElement:null;
 if(d)d.remove();
