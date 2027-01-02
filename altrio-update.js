@@ -348,3 +348,54 @@ fetch('altrio-perp34.txt').then(function(r){return r.ok?r.text():'';}).catch(fun
 })();
 // Fix: 'Any format' must not filter out organizations; suggestion button text visible.
 (function(){var s=document.querySelectorAll('.filters select')[2];if(s&&s.options[0])s.options[0].text='All formats';var st=document.createElement('style');st.textContent='.altrioSuggest button,.altrioEmpty button{color:#173f2c!important}.altrioOrg button{color:#173f2c!important}';document.head.appendChild(st);})();
+(function(){
+if(typeof items==='undefined'||!Array.isArray(items))return;
+var st=document.createElement('style');
+st.textContent='.card{grid-template-columns:minmax(0,1fr)!important}.card>*{grid-column:1!important}.card .thumb{display:none!important}';
+document.head.appendChild(st);
+var cats={'Health':'Healthcare and hospitals','Community':'Community development','Veterans & military families':'Veterans support','Food Security':'Food insecurity','Youth & education':'Education and mentoring'};
+function txt(s){return String(s||'').replace(/\s+/g,' ').trim();}
+function stripJunk(s){
+s=txt(s);
+s=s.replace(/^(?:Perplexity(?:\s*\d+)?|Grok(?:\s*\d+)?(?:\s+v\d+\s+summary)?)\b[^.]*\bverified(?:\s+verified)?\s+listing\.\s*/i,'');
+s=s.replace(/^Verified open [^.]*\blisting\.\s*/i,'');
+s=s.replace(/\s*Apply or learn more through [^.]*\.\s*$/i,'');
+return txt(s);
+}
+function clean(a){
+if(!a||typeof a!=='object')return a;
+a.photo='';
+if(cats[a.cat])a.cat=cats[a.cat];
+if(/^in person$/i.test(a.mode||''))a.mode='In-person';
+if(/verified listing/i.test(a.org||'')){try{a.org=new URL(a.url).hostname.replace(/^www\./,'');}catch(e){a.org='';}}
+var desc=stripJunk(a.desc),timing='',loc='',m;
+m=desc.match(/(?:^|\.\s*)Timing:\s*([^.]*)\./i);
+if(m){timing=txt(m[1]);desc=txt(desc.replace(m[0],'. '));}
+m=desc.match(/(?:^|\.\s*)Location:\s*([^.]*)\./i);
+if(m){loc=txt(m[1]);desc=txt(desc.replace(m[0],'. '));}
+desc=desc.replace(/^\.\s*/,'').replace(/\s+\./g,'.');
+if(!desc||desc==='.'){
+var place=loc||(a.city?[a.city,a.state].filter(Boolean).join(', '):(/remote/i.test(a.mode||'')?'online':''));
+desc=txt(a.name)+(a.org?' with '+txt(a.org):'')+(place?' in '+place:'')+'.';
+}
+a.desc=desc;
+if(timing){
+if(/^deadline\b/i.test(timing)){if(!a.deadline)a.deadline=timing.replace(/^deadline\s*/i,'');}
+else if(!a.sched)a.sched=timing;
+}
+var has=!!(a.time||a.sched||a.starts||a.ends||a.deadline||a.age||a.req||a.fee||a.extra||(a.slots&&a.slots.length));
+if(!has){
+var where=loc||(a.city?[a.city,a.state].filter(Boolean).join(', '):'');
+a.extra=(where?'Location: '+where+'. ':'')+(/remote|hybrid|in-person/i.test(a.mode||'')?'Format: '+txt(a.mode)+'.':'');
+if(!a.extra)a.extra='See the listing link below for schedule and application details.';
+}
+['time','sched','extra','req'].forEach(function(k){if(a[k])a[k]=stripJunk(a[k]);});
+return a;
+}
+items.forEach(clean);
+['push','unshift'].forEach(function(k){
+var orig=Array.prototype[k];
+items[k]=function(){for(var i=0;i<arguments.length;i++)clean(arguments[i]);return orig.apply(items,arguments);};
+});
+if(typeof render==='function')render();
+})();
