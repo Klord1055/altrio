@@ -303,7 +303,7 @@ if(!t)return;
 var label=(t.textContent||'').trim();
 if(t.id==='reset'||label==='Clear all'){setTimeout(clearAll,0);return}
 var interest=document.getElementById('interest');
-if(interest&&!interest.value&&/show matches|find my match/i.test(label)&&t.closest('dialog,form')&&t.closest('dialog,form').contains(interest)){
+if(interest&&!interest.value&&/see matches|show matches|find my match/i.test(label)&&t.closest('dialog,form')&&t.closest('dialog,form').contains(interest)){
 e.preventDefault();e.stopPropagation();
 interest.setAttribute('aria-invalid','true');interest.focus();
 var hint=document.getElementById('altrioQuizHint');
