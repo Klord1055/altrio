@@ -265,3 +265,5 @@ bar.querySelectorAll('.altrioToggle button').forEach(function(b){b.addEventListe
 [q,loc].concat(Array.prototype.slice.call(selects)).forEach(function(el){if(el){el.addEventListener('input',function(){orgShown=24;setTimeout(function(){if(orgBox&&!orgBox.hidden)renderOrgsRanked();checkEmpty();},0);});el.addEventListener('change',function(){orgShown=24;setTimeout(function(){if(orgBox&&!orgBox.hidden)renderOrgsRanked();checkEmpty();},0);});}});
 apply();
 })();
+// Slots are [date, ...] arrays; make Date.parse(slot) read the date.
+(function(){if(typeof items==='undefined'||!Array.isArray(items))return;items.forEach(function(a){(a.slots||[]).forEach(function(s){if(Array.isArray(s))s.toString=function(){return s[0];};});});var sel=document.querySelector('.altrioSort');if(sel&&sel.value==='recommended')sel.dispatchEvent(new Event('change'));})();
