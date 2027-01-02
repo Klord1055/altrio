@@ -267,3 +267,28 @@ apply();
 })();
 // Slots are [date, ...] arrays; make Date.parse(slot) read the date.
 (function(){if(typeof items==='undefined'||!Array.isArray(items))return;items.forEach(function(a){(a.slots||[]).forEach(function(s){if(Array.isArray(s))s.toString=function(){return s[0];};});});var sel=document.querySelector('.altrioSort');if(sel&&sel.value==='recommended')sel.dispatchEvent(new Event('change'));})();
+// Logo: remove baked-in black frame + white background completely (transparent PNG via canvas flood fill from the edges).
+(function(){
+var st=document.createElement('style');
+st.textContent='html,body,main,.hero{background:transparent!important}.heroPhoto{background:transparent!important;border:0!important;box-shadow:none!important}';
+document.head.appendChild(st);
+function isBg(d,i){var r=d[i],g=d[i+1],b=d[i+2];return (r<45&&g<45&&b<45)||(r>232&&g>232&&b>232);}
+function makeTransparent(img){
+try{
+var w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;
+var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+var x=cv.getContext('2d');x.drawImage(img,0,0);
+var data=x.getImageData(0,0,w,h),d=data.data;
+var seen=new Uint8Array(w*h),stack=[];
+function push(px,py){if(px<0||py<0||px>=w||py>=h)return;var p=py*w+px;if(seen[p])return;seen[p]=1;if(isBg(d,p*4))stack.push(p);}
+for(var i=0;i<w;i++){push(i,0);push(i,h-1);}
+for(var j=0;j<h;j++){push(0,j);push(w-1,j);}
+while(stack.length){var p=stack.pop();d[p*4+3]=0;var px=p%w,py=(p-px)/w;push(px+1,py);push(px-1,py);push(px,py+1);push(px,py-1);}
+x.putImageData(data,0,0);
+img.src=cv.toDataURL('image/png');
+img.style.background='transparent';img.style.border='0';img.style.boxShadow='none';
+}catch(e){img.style.mixBlendMode='multiply';img.style.clipPath='inset(8%)';}}
+document.querySelectorAll('.heroPhoto,img[alt*="logo" i]').forEach(function(img){
+if(img.complete&&img.naturalWidth)makeTransparent(img);
+else img.addEventListener('load',function(){makeTransparent(img);});});
+})();
