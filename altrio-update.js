@@ -7,10 +7,10 @@ var h1=document.querySelector('h1');if(h1)h1.textContent='Find volunteering.';va
 if(hero){var el=hero;for(var i=0;i<5&&el;i++){el.style.background='transparent';el.style.backgroundColor='transparent';el=el.parentElement}
 if(hero)hero.style.cssText='display:block;margin:0 auto;width:min(220px,60%);height:auto;background:transparent';if(0)hero.style.cssText='display:block;margin:0 auto;width:min(320px,82%);height:auto;background:transparent;mix-blend-mode:multiply';}
 var st=document.createElement('style');
-st.textContent='.hero{text-align:center}.hero h1,h1{text-align:center}.heroPhoto{display:block!important;margin:0 auto;width:min(220px,60%);height:auto}.card img,.card .photo,.card .thumb{display:none!important}'
+st.textContent='.hero{display:block!important;text-align:center}.hero form{justify-content:center}.hero p{margin-left:auto;margin-right:auto}.hero h1,h1{text-align:center}.heroPhoto{display:block!important;margin:0 auto;width:min(220px,60%);height:auto}.card img,.card .photo,.card .thumb{display:none!important}'
 +'.card details summary{display:inline-flex!important;align-items:center;gap:6px;list-style:none;cursor:pointer}'
 +'.card details summary::-webkit-details-marker{display:none}'
-+'.card details summary::after{content:"\203A";display:inline-block;align-self:center;line-height:1;font-size:1.15em;font-weight:700;transition:transform .15s}'
++'.card details summary::after{content:"›";display:inline-block;align-self:center;line-height:1;font-size:1.15em;font-weight:700;transition:transform .15s}'
 +'.card details[open] summary::after{transform:rotate(90deg)}'
 +'.viewToggle{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}'
 +'.viewToggle button[aria-pressed="true"]{background:#1d6b4f;color:#fff}'
